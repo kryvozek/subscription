@@ -1,14 +1,19 @@
 import base64, json, re, time, socket, ipaddress, statistics, copy
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+from email.utils import parsedate_to_datetime
 from urllib.parse import urlsplit, unquote, quote, parse_qs, urlencode
 
 SOURCE = 'https://raw.githubusercontent.com/mrdevmohamed/v2ray-configs/main/All_Configs_base64_Sub.txt'
 API = 'https://check-host.net'
 FAST_PING = 150
-MAX_CHECKS = 20
+MAX_CHECKS = 5
 MAX_CANDIDATES = 3
-CACHE_TTL = 10800
+CACHE_TTL = 21600
+COOLDOWN = Path("check_cooldown.json")
+API_GAP = 10
+last_api = 0.0
 AUTO_CANDIDATES = 5
 CHECK_URL = 'https://cp.cloudflare.com/generate_204'
 CACHE = Path('check_cache.json')
@@ -22,6 +27,9 @@ def fetch(url):
     return data
 
 def api(path, params=None):
+    global last_api
+    time.sleep(max(0, API_GAP - (time.monotonic() - last_api)))
+    last_api = time.monotonic()
     return json.loads(fetch(API+path+('?' + urlencode(params,doseq=True) if params else '')))
 
 def dec(s):
@@ -83,7 +91,7 @@ def check(host,port,nodes):
     if not addresses or any(not ipaddress.ip_address(a[4][0]).is_global or ipaddress.ip_address(a[4][0]).is_multicast for a in addresses): return None
     target=f'[{host}]:{port}' if ':' in host else f'{host}:{port}'
     rid=api('/check-tcp',{'host':target,'node':nodes})['request_id']
-    deadline=time.monotonic()+15; results={}
+    deadline=time.monotonic()+45; results={}
     while time.monotonic()<deadline:
         time.sleep(3); results=api('/check-result/'+rid)
         if all(results.get(n) is not None for n in nodes): break
@@ -111,6 +119,13 @@ def main():
             host,port,o=outbound(uri); groups.setdefault(f[0],[]).append((ms,uri,host,port,o))
         except (ValueError,TypeError,KeyError,AttributeError): continue
     if not groups: raise RuntimeError('No supported configurations')
+    try:
+        until = json.loads(COOLDOWN.read_text()).get('until', 0)
+    except (OSError, ValueError):
+        until = 0
+    if time.time() < until:
+        print('API cooldown active; previous subscription preserved')
+        return
     nodes=sorted(n for n,v in api('/nodes/hosts')['nodes'].items() if v.get('location',[''])[0].lower()=='ru')[:2]
     if not nodes: raise RuntimeError('No Russian nodes')
     try: cache=json.loads(CACHE.read_text())
@@ -127,6 +142,9 @@ def main():
             checks+=1
             try: ms=check(host,port,nodes)
             except socket.gaierror: ms=None
+            except (HTTPError, URLError, TimeoutError) as error:
+                CACHE.write_text(json.dumps(cache,indent=2))
+                raise error
             cache[key]={'timestamp':time.time(),'ping':ms}; time.sleep(2)
     CACHE.write_text(json.dumps(cache,indent=2))
     winners=[]
@@ -137,7 +155,9 @@ def main():
             if ms is not None: good.append((ms,source_ms,uri,o))
         if good:
             ms,_,uri,o=min(good,key=lambda x:(x[0],x[1])); winners.append((ms,f,uri,o))
-    if not winners: raise RuntimeError('No reachable candidates; previous subscription preserved')
+    if not winners:
+        print('No reachable candidates; previous subscription preserved')
+        return
     profiles=[]; proxies=[]; backup=[]
     for i,(ms,f,uri,o) in enumerate(sorted(winners,key=lambda x:x[0])):
         code=''.join(chr(ord(c)-0x1f1e6+65) for c in f); title=f+' '+('⚡ ' if ms<=FAST_PING else '')+ru.get(code,code)
@@ -147,4 +167,21 @@ def main():
     Path('backup.txt').write_text(enc('\n'.join(backup)),encoding='utf-8')
     print('Countries:',len(winners),'New checks:',checks)
 
-if __name__=='__main__': main()
+if __name__=='__main__':
+    try:
+        main()
+    except HTTPError as error:
+        if error.code != 429:
+            raise
+        retry = error.headers.get('Retry-After', '') if error.headers else ''
+        delay = 3600
+        try:
+            delay = max(delay, int(retry))
+        except ValueError:
+            try:
+                delay = max(delay, parsedate_to_datetime(retry).timestamp()-time.time())
+            except (ValueError, TypeError, OverflowError):
+                pass
+        COOLDOWN.write_text(json.dumps({'until':time.time()+delay}))
+        print('HTTP 429: paused API requests; previous subscription preserved')
+
