@@ -1,6 +1,6 @@
 [
   {
-    "remarks": "⚡ Автовыбор",
+    "remarks": "🇪🇺 Автовыбор",
     "log": {
       "loglevel": "warning"
     },
@@ -25,7 +25,7 @@
     ],
     "outbounds": [
       {
-        "tag": "proxy-0",
+        "tag": "candidate-1",
         "protocol": "vless",
         "settings": {
           "vnext": [
@@ -55,7 +55,7 @@
         }
       },
       {
-        "tag": "proxy-1",
+        "tag": "candidate-2",
         "protocol": "vless",
         "settings": {
           "vnext": [
@@ -85,7 +85,7 @@
         }
       },
       {
-        "tag": "proxy-2",
+        "tag": "candidate-3",
         "protocol": "vless",
         "settings": {
           "vnext": [
@@ -115,7 +115,7 @@
         }
       },
       {
-        "tag": "proxy-3",
+        "tag": "candidate-4",
         "protocol": "vless",
         "settings": {
           "vnext": [
@@ -145,7 +145,7 @@
         }
       },
       {
-        "tag": "proxy-4",
+        "tag": "candidate-5",
         "protocol": "vless",
         "settings": {
           "vnext": [
@@ -182,7 +182,7 @@
     ],
     "burstObservatory": {
       "subjectSelector": [
-        "proxy-"
+        "candidate-"
       ],
       "pingConfig": {
         "destination": "https://cp.cloudflare.com/generate_204",
@@ -197,9 +197,9 @@
         {
           "tag": "auto",
           "selector": [
-            "proxy-"
+            "candidate-"
           ],
-          "fallbackTag": "proxy-0",
+          "fallbackTag": "candidate-1",
           "strategy": {
             "type": "leastPing"
           }
@@ -213,6 +213,223 @@
         }
       ]
     }
+  },
+  {
+    "remarks": "🎮 Игровой режим",
+    "log": {
+      "loglevel": "warning"
+    },
+    "inbounds": [
+      {
+        "tag": "socks-in",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        }
+      },
+      {
+        "tag": "http-in",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http",
+        "settings": {}
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "candidate-1",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "47.253.226.114",
+              "port": 443,
+              "users": [
+                {
+                  "id": "055a1ce8-2a16-4a0d-a2c2-22826c9b2413",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "www.cloudflare.com",
+            "fingerprint": "chrome",
+            "publicKey": "Svl81isn16RPAFnjtmYw7A6TPnsEPLHuYYaJht65Rzc",
+            "shortId": "",
+            "spiderX": ""
+          }
+        }
+      },
+      {
+        "tag": "candidate-2",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "157.254.25.25",
+              "port": 52014,
+              "users": [
+                {
+                  "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "cloudflare.com",
+            "fingerprint": "chrome",
+            "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+            "shortId": "d4b7e8c1a9f2b3e5",
+            "spiderX": ""
+          }
+        }
+      },
+      {
+        "tag": "candidate-3",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "169.197.141.87",
+              "port": 52014,
+              "users": [
+                {
+                  "id": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "cloudflare.com",
+            "fingerprint": "chrome",
+            "publicKey": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+            "shortId": "d4b7e8c1a9f2b3e5",
+            "spiderX": ""
+          }
+        }
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole",
+        "settings": {}
+      }
+    ],
+    "burstObservatory": {
+      "subjectSelector": [
+        "candidate-"
+      ],
+      "pingConfig": {
+        "destination": "https://cp.cloudflare.com/generate_204",
+        "interval": "30s",
+        "sampling": 1,
+        "timeout": "4s"
+      }
+    },
+    "routing": {
+      "domainStrategy": "AsIs",
+      "balancers": [
+        {
+          "tag": "auto",
+          "selector": [
+            "candidate-"
+          ],
+          "fallbackTag": "candidate-1",
+          "strategy": {
+            "type": "leastPing"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "balancerTag": "auto"
+        }
+      ]
+    }
+  },
+  {
+    "remarks": "🚀 Высокая скорость",
+    "log": {
+      "loglevel": "warning"
+    },
+    "inbounds": [
+      {
+        "tag": "socks-in",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        }
+      },
+      {
+        "tag": "http-in",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http",
+        "settings": {}
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "speed-1",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "193.233.220.102",
+              "port": 24647,
+              "users": [
+                {
+                  "id": "b5b8fc43-8379-4bf2-b9f5-52aef5b75b14",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "de10.ru-tube.space",
+            "fingerprint": "firefox",
+            "publicKey": "gaXJWYzrezL9ki0y8OrJlJq9yFtI78cIOdlLugDi83g",
+            "shortId": "b2e46312d114f513",
+            "spiderX": ""
+          }
+        }
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole",
+        "settings": {}
+      }
+    ]
   },
   {
     "remarks": "🇺🇸 ⚡ Соединенные Штаты",
@@ -3350,6 +3567,224 @@
         "settings": {}
       }
     ]
+  },
+  {
+    "remarks": "🇪🇺 📡 Глушилки",
+    "log": {
+      "loglevel": "warning"
+    },
+    "inbounds": [
+      {
+        "tag": "socks-in",
+        "listen": "127.0.0.1",
+        "port": 10808,
+        "protocol": "socks",
+        "settings": {
+          "auth": "noauth",
+          "udp": true
+        }
+      },
+      {
+        "tag": "http-in",
+        "listen": "127.0.0.1",
+        "port": 10809,
+        "protocol": "http",
+        "settings": {}
+      }
+    ],
+    "outbounds": [
+      {
+        "tag": "candidate-1",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "45.154.185.252",
+              "port": 443,
+              "users": [
+                {
+                  "id": "e5026f6b-8e51-0388-b1ca-686110bac2b8",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "play1.snailwar.ru",
+            "fingerprint": "firefox",
+            "publicKey": "4SRhL2kxxEazb36ZYHTjphunz5_94JKrl5GmByFaJEc",
+            "shortId": "e7c41a90",
+            "spiderX": ""
+          }
+        }
+      },
+      {
+        "tag": "candidate-2",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "147.45.184.206",
+              "port": 443,
+              "users": [
+                {
+                  "id": "187a5654-dea9-4637-b072-eb0580387ea6",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "legend.antiviruses.cc",
+            "fingerprint": "firefox",
+            "publicKey": "I-efinBHmk5AyJLgU7fGiKsbjwscQsOS_Hv2e00FLUg",
+            "shortId": "38484bcc978bb06d",
+            "spiderX": ""
+          }
+        }
+      },
+      {
+        "tag": "candidate-3",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "de.moodweb.top",
+              "port": 443,
+              "users": [
+                {
+                  "id": "42de76fb-537b-03e7-bf93-2fbbc9e3a953",
+                  "encryption": "none"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "grpc",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "de.moodweb.top",
+            "fingerprint": "firefox",
+            "publicKey": "BGidL-XmC2KkfcZti7Yj2v7UTSJjkKEbVT1EnmtIPlQ",
+            "shortId": "84d5e248cb91dca0",
+            "spiderX": ""
+          },
+          "grpcSettings": {
+            "serviceName": "ws",
+            "multiMode": true
+          }
+        }
+      },
+      {
+        "tag": "candidate-4",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "users.dortem.uk",
+              "port": 443,
+              "users": [
+                {
+                  "id": "cab33ce2-4826-4e89-9f37-4d5262f42052",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "users.dortem.uk",
+            "fingerprint": "firefox",
+            "publicKey": "_UAY6l-qJmSXVaJwI79h3JyMtjp7vwxC56I-eFB83gs",
+            "shortId": "e05d77114d0cd1ea",
+            "spiderX": "/"
+          }
+        }
+      },
+      {
+        "tag": "candidate-5",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "37.9.13.193",
+              "port": 8443,
+              "users": [
+                {
+                  "id": "b5b8fc43-8379-4bf2-b9f5-52aef5b75b14",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "bhfmbx.kycold-coffee.fun",
+            "fingerprint": "qq",
+            "publicKey": "LNLY1yVwzYmoSaD1nG51HWKMWK-NE73aOIdN07bMg08",
+            "shortId": "ac0fb9ee62ec72d3",
+            "spiderX": ""
+          }
+        }
+      },
+      {
+        "tag": "block",
+        "protocol": "blackhole",
+        "settings": {}
+      }
+    ],
+    "burstObservatory": {
+      "subjectSelector": [
+        "candidate-"
+      ],
+      "pingConfig": {
+        "destination": "https://cp.cloudflare.com/generate_204",
+        "interval": "30s",
+        "sampling": 1,
+        "timeout": "4s"
+      }
+    },
+    "routing": {
+      "domainStrategy": "AsIs",
+      "balancers": [
+        {
+          "tag": "auto",
+          "selector": [
+            "candidate-"
+          ],
+          "fallbackTag": "candidate-1",
+          "strategy": {
+            "type": "leastPing"
+          }
+        }
+      ],
+      "rules": [
+        {
+          "type": "field",
+          "network": "tcp,udp",
+          "balancerTag": "auto"
+        }
+      ]
+    }
   },
   {
     "remarks": "🇷🇺 БС №1",
