@@ -6,7 +6,10 @@ from urllib.parse import urlsplit, unquote, quote, parse_qs
 SOURCE = 'https://raw.githubusercontent.com/mrdevmohamed/v2ray-configs/main/All_Configs_base64_Sub.txt'
 # Separate public feed for mobile allow-list conditions.
 WHITELIST_SOURCE = 'https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/whitelist.txt'
+# Общий пул с замерами пропускной способности.
+SPEED_SOURCE = 'https://raw.githubusercontent.com/splatedk-web/vless-splate-configs-country/refs/heads/main/subscriptions/vless.txt'
 WHITELIST_COUNT = 5
+GAMING_CANDIDATES = 3
 FAST_PING = 150
 AUTO_CANDIDATES = 5
 CHECK_URL = 'https://cp.cloudflare.com/generate_204'
@@ -16,7 +19,7 @@ PING = re.compile(r'(\d+(?:[.,]\d+)?)\s*(?:ms|мс)\b', re.I)
 def fetch(url):
     with urlopen(Request(url, headers={'Accept':'application/json','User-Agent':'VPN-Subscription-Updater'}), timeout=20) as r:
         data = r.read(10000001)
-    if len(data)>10000000: raise ValueError('Response too large')
+    if len(data)>10000000: raise ValueError('Слишком большой ответ источника')
     return data
 
 def dec(s):
@@ -75,9 +78,34 @@ def outbound(uri):
 def profile(title,proxies):
     return {'remarks':title,'log':{'loglevel':'warning'},'inbounds':[{'tag':'socks-in','listen':'127.0.0.1','port':10808,'protocol':'socks','settings':{'auth':'noauth','udp':True}},{'tag':'http-in','listen':'127.0.0.1','port':10809,'protocol':'http','settings':{}}],'outbounds':copy.deepcopy(proxies)+[{'tag':'block','protocol':'blackhole','settings':{}}]}
 
-def auto(proxies):
-    p=profile('⚡ Автовыбор',proxies[:AUTO_CANDIDATES]); p['burstObservatory']={'subjectSelector':['proxy-'],'pingConfig':{'destination':CHECK_URL,'interval':'30s','sampling':1,'timeout':'4s'}}
-    p['routing']={'domainStrategy':'AsIs','balancers':[{'tag':'auto','selector':['proxy-'],'fallbackTag':proxies[0]['tag'],'strategy':{'type':'leastPing'}}],'rules':[{'type':'field','network':'tcp,udp','balancerTag':'auto'}]}; return p
+def auto(proxies, title='🇪🇺 Автовыбор', limit=AUTO_CANDIDATES):
+    # Отдельные теги и независимый пул для каждого профиля.
+    chosen = copy.deepcopy(proxies[:limit])
+    if not chosen:
+        raise ValueError('Нет кандидатов для автовыбора')
+    for i, proxy in enumerate(chosen, 1):
+        proxy['tag'] = f'candidate-{i}'
+    p = profile(title, chosen)
+    p['burstObservatory'] = {
+        'subjectSelector': ['candidate-'],
+        'pingConfig': {
+            'destination': CHECK_URL,
+            'interval': '30s',
+            'sampling': 1,
+            'timeout': '4s'
+        }
+    }
+    p['routing'] = {
+        'domainStrategy': 'AsIs',
+        'balancers': [{
+            'tag': 'auto',
+            'selector': ['candidate-'],
+            'fallbackTag': chosen[0]['tag'],
+            'strategy': {'type': 'leastPing'}
+        }],
+        'rules': [{'type': 'field', 'network': 'tcp,udp', 'balancerTag': 'auto'}]
+    }
+    return p
 
 def read_feed(url):
     raw = fetch(url)
@@ -86,6 +114,60 @@ def read_feed(url):
                for line in plain.splitlines()):
         plain = dec(raw)
     return plain.splitlines()
+
+
+SPEED_PATTERN = re.compile(
+    r'(\d+(?:[.,]\d+)?)\s*(Mbps|Mbit/s|Mb/s|Мбит/с|Gbps|Gbit/s|Гбит/с)(?![A-Za-zА-Яа-я])',
+    re.IGNORECASE
+)
+
+
+def measured_speed(label):
+    match = SPEED_PATTERN.search(label)
+    if not match:
+        return None
+    speed = float(match[1].replace(',', '.'))
+    if match[2].lower() in {'gbps', 'gbit/s', 'гбит/с'}:
+        speed *= 1000
+    return speed if 0 < speed < 1000000 else None
+
+
+def speed_profile(normal_uris):
+    # Дополнительный источник публикует замеры скорости, а не только пинг.
+    # Не выдаём пинг за пропускную способность.
+    candidates = []
+    try:
+        extra_uris = read_feed(SPEED_SOURCE)
+    except Exception as error:
+        print('Источник скорости недоступен:', type(error).__name__)
+        extra_uris = []
+
+    for uri in list(normal_uris) + extra_uris:
+        uri = uri.strip()
+        if not uri.startswith(('vless://', 'vmess://', 'trojan://')):
+            continue
+        try:
+            label = name(uri)
+            if re.search(r'\bTCP\b', label, re.I):
+                continue
+            mbps = measured_speed(label)
+            if mbps is None:
+                continue
+            p = PING.search(label)
+            ms = float(p[1].replace(',', '.')) if p else float('inf')
+            host, port, o = outbound(uri)
+            candidates.append((-mbps, ms, host.lower(), port, uri, o))
+        except (ValueError, TypeError, KeyError, AttributeError):
+            continue
+
+    if not candidates:
+        print('Замеры скорости отсутствуют; скоростной профиль не создан.')
+        return None
+
+    neg_speed, ms, _, _, _, o = min(candidates, key=lambda x: x[:5])
+    o['tag'] = 'speed-1'
+    print(f'🚀 Высокая скорость: {-neg_speed:g} Мбит/с (данные источника)')
+    return profile('🚀 Высокая скорость', [o])
 
 
 def whitelist_profiles():
@@ -125,7 +207,7 @@ def whitelist_profiles():
         title = f'🇷🇺 БС №{i}'
         o['tag'] = f'wl-{i}'
         chosen.append((profile(title, [o]), rename(uri, title)))
-        print(f'{title}: {ms:g} ms (whitelist source)')
+        print(f'{title}: {ms:g} мс (источник БС)')
         if len(chosen) == WHITELIST_COUNT:
             break
     return chosen
@@ -135,7 +217,8 @@ def main():
     from babel import Locale
     ru=Locale.parse('ru').territories
     groups={}
-    for uri in dec(fetch(SOURCE)).splitlines():
+    normal_uris = read_feed(SOURCE)
+    for uri in normal_uris:
         uri=uri.strip()
         try:
             label=name(uri); f=FLAG.search(label); p=PING.search(label)
@@ -144,7 +227,7 @@ def main():
             if ms<=0: continue
             host,port,o=outbound(uri); groups.setdefault(f[0],[]).append((ms,uri,host,port,o))
         except (ValueError,TypeError,KeyError,AttributeError): continue
-    if not groups: raise RuntimeError('No supported configurations')
+    if not groups: raise RuntimeError('Нет подходящих конфигураций')
     winners=[]
     for f,g in groups.items():
         ms,uri,host,port,o=min(g,key=lambda x:x[0])
@@ -152,20 +235,29 @@ def main():
     profiles=[]; proxies=[]; backup=[]
     for i,(ms,f,uri,o) in enumerate(sorted(winners,key=lambda x:x[0])):
         code=''.join(chr(ord(c)-0x1f1e6+65) for c in f); title=f+' '+('⚡ ' if ms<=FAST_PING else '')+ru.get(code,code)
-        o['tag']=f'proxy-{i}'; proxies.append(o); profiles.append(profile(title,[o])); backup.append(rename(uri,title)); print(title,ms,'ms (source)')
+        o['tag']=f'proxy-{i}'; proxies.append(o); profiles.append(profile(title,[o])); backup.append(rename(uri,title)); print(title,ms,'мс (источник)')
     # Keep ordinary country selection and its automatic balancer independent.
-    profiles.insert(0,auto(proxies))
+    profiles.insert(0, auto(proxies))
+    profiles.insert(1, auto(proxies, '🎮 Игровой режим', GAMING_CANDIDATES))
+    speed = speed_profile(normal_uris)
+    if speed is not None:
+        profiles.insert(2, speed)
     try:
         extra = whitelist_profiles()
     except Exception as error:
-        print('Whitelist feed unavailable:', type(error).__name__)
+        print('Источник БС недоступен:', type(error).__name__)
         extra = []
     # Place whitelist entries after all ordinary countries.
+    if extra:
+        profiles.append(auto(
+            [p['outbounds'][0] for p, _ in extra],
+            '🇪🇺 📡 Глушилки', WHITELIST_COUNT
+        ))
     profiles.extend(p for p, _ in extra)
     backup.extend(u for _, u in extra)
-    print('Whitelist servers:', len(extra), '/', WHITELIST_COUNT)
+    print('Серверы БС:', len(extra), '/', WHITELIST_COUNT)
     Path('subscription.txt').write_text(json.dumps(profiles,ensure_ascii=False,indent=2),encoding='utf-8')
     Path('backup.txt').write_text(enc('\n'.join(backup)),encoding='utf-8')
-    print('Countries:',len(winners))
+    print('Стран:',len(winners))
 
 if __name__=='__main__': main()
