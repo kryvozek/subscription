@@ -400,27 +400,28 @@
         "settings": {
           "vnext": [
             {
-              "address": "193.233.220.102",
-              "port": 24647,
+              "address": "48.102.237.109",
+              "port": 443,
               "users": [
                 {
-                  "id": "b5b8fc43-8379-4bf2-b9f5-52aef5b75b14",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "id": "029b07d7-b3ea-4590-aaf8-c95ba6aa4659",
+                  "encryption": "none"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "de10.ru-tube.space",
-            "fingerprint": "firefox",
-            "publicKey": "gaXJWYzrezL9ki0y8OrJlJq9yFtI78cIOdlLugDi83g",
-            "shortId": "b2e46312d114f513",
-            "spiderX": ""
+          "network": "ws",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "bannerlimiter.lucheeebezlimitnoekino.stream",
+            "allowInsecure": false,
+            "fingerprint": "firefox"
+          },
+          "wsSettings": {
+            "path": "/media/ws/",
+            "headers": {}
           }
         }
       },
@@ -3599,11 +3600,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "45.154.185.252",
+              "address": "144.31.179.103",
               "port": 443,
               "users": [
                 {
-                  "id": "e5026f6b-8e51-0388-b1ca-686110bac2b8",
+                  "id": "b9e454d9-5c87-4e34-a011-fb8340151548",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3615,10 +3616,10 @@
           "network": "tcp",
           "security": "reality",
           "realitySettings": {
-            "serverName": "play1.snailwar.ru",
+            "serverName": "api.orechkin.store",
             "fingerprint": "firefox",
-            "publicKey": "4SRhL2kxxEazb36ZYHTjphunz5_94JKrl5GmByFaJEc",
-            "shortId": "e7c41a90",
+            "publicKey": "Zrh8lk7L4wkWip7j92LIEjnymNQJpyolDl_9-CqPtUk",
+            "shortId": "a010989006a71b7d",
             "spiderX": ""
           }
         }
@@ -3629,27 +3630,40 @@
         "settings": {
           "vnext": [
             {
-              "address": "147.45.184.206",
+              "address": "cdn3.snailwar.ru",
               "port": 443,
               "users": [
                 {
-                  "id": "187a5654-dea9-4637-b072-eb0580387ea6",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "id": "e5026f6b-8e51-44f5-b1ca-686110bac2b8",
+                  "encryption": "none"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "legend.antiviruses.cc",
+          "network": "xhttp",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "cdn3.snailwar.ru",
+            "allowInsecure": false,
             "fingerprint": "firefox",
-            "publicKey": "I-efinBHmk5AyJLgU7fGiKsbjwscQsOS_Hv2e00FLUg",
-            "shortId": "38484bcc978bb06d",
-            "spiderX": ""
+            "alpn": [
+              "h2",
+              "http/1.1"
+            ]
+          },
+          "xhttpSettings": {
+            "host": "cdn3.snailwar.ru",
+            "path": "/LjBJrAeFuchXgWJQGo1sTOeB",
+            "mode": "packet-up",
+            "extra": {
+              "mode": "packet-up",
+              "uplinkChunkSize": "4096",
+              "uplinkHTTPMethod": "GET",
+              "scMaxEachPostBytes": "16384",
+              "uplinkDataPlacement": "header"
+            }
           }
         }
       },
@@ -3659,11 +3673,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "de.moodweb.top",
+              "address": "se.moodweb.top",
               "port": 443,
               "users": [
                 {
-                  "id": "42de76fb-537b-03e7-bf93-2fbbc9e3a953",
+                  "id": "8d32c49e-f480-43c4-8d93-2680b9e2c874",
                   "encryption": "none"
                 }
               ]
@@ -3674,7 +3688,7 @@
           "network": "grpc",
           "security": "reality",
           "realitySettings": {
-            "serverName": "de.moodweb.top",
+            "serverName": "se.moodweb.top",
             "fingerprint": "firefox",
             "publicKey": "BGidL-XmC2KkfcZti7Yj2v7UTSJjkKEbVT1EnmtIPlQ",
             "shortId": "84d5e248cb91dca0",
@@ -3692,27 +3706,52 @@
         "settings": {
           "vnext": [
             {
-              "address": "users.dortem.uk",
+              "address": "89.185.85.135",
               "port": 443,
               "users": [
                 {
-                  "id": "cab33ce2-4826-4e89-9f37-4d5262f42052",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "id": "789b6cbf-9b4a-4a89-826e-f341b1b83542",
+                  "encryption": "none"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "users.dortem.uk",
+          "network": "xhttp",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "nz.bot.nu",
+            "allowInsecure": false,
             "fingerprint": "firefox",
-            "publicKey": "_UAY6l-qJmSXVaJwI79h3JyMtjp7vwxC56I-eFB83gs",
-            "shortId": "e05d77114d0cd1ea",
-            "spiderX": "/"
+            "alpn": [
+              "h2"
+            ]
+          },
+          "xhttpSettings": {
+            "host": "nz.bot.nu",
+            "path": "/media/stream/chunk/v2/",
+            "mode": "auto",
+            "extra": {
+              "noSSEHeader": true,
+              "seqKey": "id",
+              "seqPlacement": "query",
+              "sessionIDKey": "session",
+              "sessionIDLength": "12",
+              "sessionIDPlacement": "path",
+              "sessionIDTable": "Base62",
+              "xPaddingBytes": "5-15",
+              "xPaddingHeader": "api-v2",
+              "xPaddingKey": "sideKey",
+              "xPaddingMethod": "tokenish",
+              "xPaddingObfsMode": true,
+              "xPaddingPlacement": "query",
+              "xmux": {
+                "cMaxReuseTimes": "128-256",
+                "hMaxRequestTimes": "600-900",
+                "hMaxReusableSecs": "1800-3000"
+              }
+            }
           }
         }
       },
@@ -3722,11 +3761,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "37.9.13.193",
-              "port": 8443,
+              "address": "185.12.127.224",
+              "port": 443,
               "users": [
                 {
-                  "id": "b5b8fc43-8379-4bf2-b9f5-52aef5b75b14",
+                  "id": "f69ca0e3-767e-4164-a8e4-403f8bf4732d",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3738,10 +3777,10 @@
           "network": "tcp",
           "security": "reality",
           "realitySettings": {
-            "serverName": "bhfmbx.kycold-coffee.fun",
-            "fingerprint": "qq",
-            "publicKey": "LNLY1yVwzYmoSaD1nG51HWKMWK-NE73aOIdN07bMg08",
-            "shortId": "ac0fb9ee62ec72d3",
+            "serverName": "jade599.quorven.org",
+            "fingerprint": "firefox",
+            "publicKey": "5sSF2YsaYMseZ4vMJV0uXfMkYQ4-fYo3QMz17sKVGXk",
+            "shortId": "4f342296d9fa465b",
             "spiderX": ""
           }
         }
@@ -3817,11 +3856,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "45.154.185.252",
+              "address": "144.31.179.103",
               "port": 443,
               "users": [
                 {
-                  "id": "e5026f6b-8e51-0388-b1ca-686110bac2b8",
+                  "id": "b9e454d9-5c87-4e34-a011-fb8340151548",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3833,10 +3872,10 @@
           "network": "tcp",
           "security": "reality",
           "realitySettings": {
-            "serverName": "play1.snailwar.ru",
+            "serverName": "api.orechkin.store",
             "fingerprint": "firefox",
-            "publicKey": "4SRhL2kxxEazb36ZYHTjphunz5_94JKrl5GmByFaJEc",
-            "shortId": "e7c41a90",
+            "publicKey": "Zrh8lk7L4wkWip7j92LIEjnymNQJpyolDl_9-CqPtUk",
+            "shortId": "a010989006a71b7d",
             "spiderX": ""
           }
         }
@@ -3879,27 +3918,40 @@
         "settings": {
           "vnext": [
             {
-              "address": "147.45.184.206",
+              "address": "cdn3.snailwar.ru",
               "port": 443,
               "users": [
                 {
-                  "id": "187a5654-dea9-4637-b072-eb0580387ea6",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "id": "e5026f6b-8e51-44f5-b1ca-686110bac2b8",
+                  "encryption": "none"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "legend.antiviruses.cc",
+          "network": "xhttp",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "cdn3.snailwar.ru",
+            "allowInsecure": false,
             "fingerprint": "firefox",
-            "publicKey": "I-efinBHmk5AyJLgU7fGiKsbjwscQsOS_Hv2e00FLUg",
-            "shortId": "38484bcc978bb06d",
-            "spiderX": ""
+            "alpn": [
+              "h2",
+              "http/1.1"
+            ]
+          },
+          "xhttpSettings": {
+            "host": "cdn3.snailwar.ru",
+            "path": "/LjBJrAeFuchXgWJQGo1sTOeB",
+            "mode": "packet-up",
+            "extra": {
+              "mode": "packet-up",
+              "uplinkChunkSize": "4096",
+              "uplinkHTTPMethod": "GET",
+              "scMaxEachPostBytes": "16384",
+              "uplinkDataPlacement": "header"
+            }
           }
         }
       },
@@ -3941,11 +3993,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "de.moodweb.top",
+              "address": "se.moodweb.top",
               "port": 443,
               "users": [
                 {
-                  "id": "42de76fb-537b-03e7-bf93-2fbbc9e3a953",
+                  "id": "8d32c49e-f480-43c4-8d93-2680b9e2c874",
                   "encryption": "none"
                 }
               ]
@@ -3956,7 +4008,7 @@
           "network": "grpc",
           "security": "reality",
           "realitySettings": {
-            "serverName": "de.moodweb.top",
+            "serverName": "se.moodweb.top",
             "fingerprint": "firefox",
             "publicKey": "BGidL-XmC2KkfcZti7Yj2v7UTSJjkKEbVT1EnmtIPlQ",
             "shortId": "84d5e248cb91dca0",
@@ -4006,27 +4058,52 @@
         "settings": {
           "vnext": [
             {
-              "address": "users.dortem.uk",
+              "address": "89.185.85.135",
               "port": 443,
               "users": [
                 {
-                  "id": "cab33ce2-4826-4e89-9f37-4d5262f42052",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "id": "789b6cbf-9b4a-4a89-826e-f341b1b83542",
+                  "encryption": "none"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "users.dortem.uk",
+          "network": "xhttp",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "nz.bot.nu",
+            "allowInsecure": false,
             "fingerprint": "firefox",
-            "publicKey": "_UAY6l-qJmSXVaJwI79h3JyMtjp7vwxC56I-eFB83gs",
-            "shortId": "e05d77114d0cd1ea",
-            "spiderX": "/"
+            "alpn": [
+              "h2"
+            ]
+          },
+          "xhttpSettings": {
+            "host": "nz.bot.nu",
+            "path": "/media/stream/chunk/v2/",
+            "mode": "auto",
+            "extra": {
+              "noSSEHeader": true,
+              "seqKey": "id",
+              "seqPlacement": "query",
+              "sessionIDKey": "session",
+              "sessionIDLength": "12",
+              "sessionIDPlacement": "path",
+              "sessionIDTable": "Base62",
+              "xPaddingBytes": "5-15",
+              "xPaddingHeader": "api-v2",
+              "xPaddingKey": "sideKey",
+              "xPaddingMethod": "tokenish",
+              "xPaddingObfsMode": true,
+              "xPaddingPlacement": "query",
+              "xmux": {
+                "cMaxReuseTimes": "128-256",
+                "hMaxRequestTimes": "600-900",
+                "hMaxReusableSecs": "1800-3000"
+              }
+            }
           }
         }
       },
@@ -4068,11 +4145,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "37.9.13.193",
-              "port": 8443,
+              "address": "185.12.127.224",
+              "port": 443,
               "users": [
                 {
-                  "id": "b5b8fc43-8379-4bf2-b9f5-52aef5b75b14",
+                  "id": "f69ca0e3-767e-4164-a8e4-403f8bf4732d",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -4084,10 +4161,10 @@
           "network": "tcp",
           "security": "reality",
           "realitySettings": {
-            "serverName": "bhfmbx.kycold-coffee.fun",
-            "fingerprint": "qq",
-            "publicKey": "LNLY1yVwzYmoSaD1nG51HWKMWK-NE73aOIdN07bMg08",
-            "shortId": "ac0fb9ee62ec72d3",
+            "serverName": "jade599.quorven.org",
+            "fingerprint": "firefox",
+            "publicKey": "5sSF2YsaYMseZ4vMJV0uXfMkYQ4-fYo3QMz17sKVGXk",
+            "shortId": "4f342296d9fa465b",
             "spiderX": ""
           }
         }
