@@ -386,33 +386,27 @@
         "settings": {
           "vnext": [
             {
-              "address": "45.12.19.163",
-              "port": 8443,
+              "address": "195.133.61.26",
+              "port": 8445,
               "users": [
                 {
-                  "id": "cc762291-9400-426b-893d-c946555e8686",
-                  "encryption": "none"
+                  "id": "fd2d497a-8aa5-4786-a0ef-5ac778d249f3",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "ws",
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "veylr.org",
-            "allowInsecure": false,
+          "network": "tcp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "www.bouyguestelecom.fr",
             "fingerprint": "firefox",
-            "alpn": [
-              "http/1.1"
-            ]
-          },
-          "wsSettings": {
-            "path": "/api/v2/events",
-            "headers": {
-              "Host": "veylr.org"
-            }
+            "publicKey": "-06whpO_8S6pIllqOaex5hXNs3Hr5Qy-d3VEpjNkKGQ",
+            "shortId": "e17cc0e119c309e5",
+            "spiderX": ""
           }
         }
       },
@@ -3430,11 +3424,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "192.144.12.70",
-              "port": 3443,
+              "address": "176.124.216.9",
+              "port": 8443,
               "users": [
                 {
-                  "id": "72d45fd9-e0c3-43de-a5a1-fca2640f856c",
+                  "id": "7ffd4e59-f73b-478a-9e1b-8e76660403db",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3446,10 +3440,10 @@
           "network": "tcp",
           "security": "reality",
           "realitySettings": {
-            "serverName": "192.144.12.70",
-            "fingerprint": "edge",
-            "publicKey": "JyZzFyo8Q0xR7ikIv2eYtwRmsCxewm6PNCn3Cl5yFRI",
-            "shortId": "e49ed1d0772c80c4",
+            "serverName": "timeweb4.edgecachekit.cloud",
+            "fingerprint": "firefox",
+            "publicKey": "CAGexe47m9fz2w1B55wEWXIo_85v6dtZEWdx-a-nfWw",
+            "shortId": "bd96666123cde9d5",
             "spiderX": ""
           }
         }
@@ -3460,27 +3454,31 @@
         "settings": {
           "vnext": [
             {
-              "address": "144.31.179.104",
-              "port": 443,
+              "address": "179.236.128.146",
+              "port": 8443,
               "users": [
                 {
-                  "id": "16006edf-5d81-4b94-9053-87a3c7f7b1f4",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "id": "305899f9-37a2-42d6-83c9-8ed3520bfb68",
+                  "encryption": "none"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "api.orechkin.store",
+          "network": "grpc",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "cli3032.gb2-dkads.wcloud.su",
+            "allowInsecure": false,
             "fingerprint": "firefox",
-            "publicKey": "Zrh8lk7L4wkWip7j92LIEjnymNQJpyolDl_9-CqPtUk",
-            "shortId": "a010989006a71b7d",
-            "spiderX": ""
+            "alpn": [
+              "h2"
+            ]
+          },
+          "grpcSettings": {
+            "serviceName": "grpc",
+            "multiMode": false
           }
         }
       },
@@ -3520,27 +3518,30 @@
         "settings": {
           "vnext": [
             {
-              "address": "213.171.24.2",
-              "port": 443,
+              "address": "2.27.59.175",
+              "port": 2053,
               "users": [
                 {
-                  "id": "a3226481-19b7-55e7-ad93-8aed599d1323",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "id": "a21b5382-af4d-420b-82e3-31d0a4232541",
+                  "encryption": "none"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
+          "network": "grpc",
           "security": "reality",
           "realitySettings": {
-            "serverName": "clr.mediagenering.online",
+            "serverName": "www.bielefeld.de",
             "fingerprint": "firefox",
-            "publicKey": "-pCiiUtqBhNYnwH3Kj4TeybTiXJAMSAsUB_lV_3o3SU",
-            "shortId": "2ef05ac5",
+            "publicKey": "FtdsU_DLWDJ1Fk7NESJAy_S0ezFFL_gaslsFDF23KCw",
+            "shortId": "7fe0c1c54e89aaae",
             "spiderX": ""
+          },
+          "grpcSettings": {
+            "serviceName": "ApiMapsYandex",
+            "multiMode": false
           }
         }
       },
@@ -3550,11 +3551,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "45.12.19.163",
-              "port": 8443,
+              "address": "212.233.90.107",
+              "port": 443,
               "users": [
                 {
-                  "id": "cc762291-9400-426b-893d-c946555e8686",
+                  "id": "7391251d-3794-4065-bdb1-45a731bcd38a",
                   "encryption": "none"
                 }
               ]
@@ -3562,21 +3563,19 @@
           ]
         },
         "streamSettings": {
-          "network": "ws",
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "veylr.org",
-            "allowInsecure": false,
+          "network": "xhttp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "www.amd.com",
             "fingerprint": "firefox",
-            "alpn": [
-              "http/1.1"
-            ]
+            "publicKey": "E117U_Otd3wOQ5Vzc6HuwfyT63PhLVchYdVgW0WgQS4",
+            "shortId": "fd1b",
+            "spiderX": ""
           },
-          "wsSettings": {
-            "path": "/api/v2/events",
-            "headers": {
-              "Host": "veylr.org"
-            }
+          "xhttpSettings": {
+            "host": "",
+            "path": "/90008b2c3cc8",
+            "mode": "auto"
           }
         }
       },
@@ -3651,11 +3650,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "192.144.12.70",
-              "port": 3443,
+              "address": "176.124.216.9",
+              "port": 8443,
               "users": [
                 {
-                  "id": "72d45fd9-e0c3-43de-a5a1-fca2640f856c",
+                  "id": "7ffd4e59-f73b-478a-9e1b-8e76660403db",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3667,10 +3666,10 @@
           "network": "tcp",
           "security": "reality",
           "realitySettings": {
-            "serverName": "192.144.12.70",
-            "fingerprint": "edge",
-            "publicKey": "JyZzFyo8Q0xR7ikIv2eYtwRmsCxewm6PNCn3Cl5yFRI",
-            "shortId": "e49ed1d0772c80c4",
+            "serverName": "timeweb4.edgecachekit.cloud",
+            "fingerprint": "firefox",
+            "publicKey": "CAGexe47m9fz2w1B55wEWXIo_85v6dtZEWdx-a-nfWw",
+            "shortId": "bd96666123cde9d5",
             "spiderX": ""
           }
         }
@@ -3713,27 +3712,31 @@
         "settings": {
           "vnext": [
             {
-              "address": "144.31.179.104",
-              "port": 443,
+              "address": "179.236.128.146",
+              "port": 8443,
               "users": [
                 {
-                  "id": "16006edf-5d81-4b94-9053-87a3c7f7b1f4",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "id": "305899f9-37a2-42d6-83c9-8ed3520bfb68",
+                  "encryption": "none"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "api.orechkin.store",
+          "network": "grpc",
+          "security": "tls",
+          "tlsSettings": {
+            "serverName": "cli3032.gb2-dkads.wcloud.su",
+            "allowInsecure": false,
             "fingerprint": "firefox",
-            "publicKey": "Zrh8lk7L4wkWip7j92LIEjnymNQJpyolDl_9-CqPtUk",
-            "shortId": "a010989006a71b7d",
-            "spiderX": ""
+            "alpn": [
+              "h2"
+            ]
+          },
+          "grpcSettings": {
+            "serviceName": "grpc",
+            "multiMode": false
           }
         }
       },
@@ -3837,27 +3840,30 @@
         "settings": {
           "vnext": [
             {
-              "address": "213.171.24.2",
-              "port": 443,
+              "address": "2.27.59.175",
+              "port": 2053,
               "users": [
                 {
-                  "id": "a3226481-19b7-55e7-ad93-8aed599d1323",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
+                  "id": "a21b5382-af4d-420b-82e3-31d0a4232541",
+                  "encryption": "none"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "tcp",
+          "network": "grpc",
           "security": "reality",
           "realitySettings": {
-            "serverName": "clr.mediagenering.online",
+            "serverName": "www.bielefeld.de",
             "fingerprint": "firefox",
-            "publicKey": "-pCiiUtqBhNYnwH3Kj4TeybTiXJAMSAsUB_lV_3o3SU",
-            "shortId": "2ef05ac5",
+            "publicKey": "FtdsU_DLWDJ1Fk7NESJAy_S0ezFFL_gaslsFDF23KCw",
+            "shortId": "7fe0c1c54e89aaae",
             "spiderX": ""
+          },
+          "grpcSettings": {
+            "serviceName": "ApiMapsYandex",
+            "multiMode": false
           }
         }
       },
@@ -3899,11 +3905,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "45.12.19.163",
-              "port": 8443,
+              "address": "212.233.90.107",
+              "port": 443,
               "users": [
                 {
-                  "id": "cc762291-9400-426b-893d-c946555e8686",
+                  "id": "7391251d-3794-4065-bdb1-45a731bcd38a",
                   "encryption": "none"
                 }
               ]
@@ -3911,21 +3917,19 @@
           ]
         },
         "streamSettings": {
-          "network": "ws",
-          "security": "tls",
-          "tlsSettings": {
-            "serverName": "veylr.org",
-            "allowInsecure": false,
+          "network": "xhttp",
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "www.amd.com",
             "fingerprint": "firefox",
-            "alpn": [
-              "http/1.1"
-            ]
+            "publicKey": "E117U_Otd3wOQ5Vzc6HuwfyT63PhLVchYdVgW0WgQS4",
+            "shortId": "fd1b",
+            "spiderX": ""
           },
-          "wsSettings": {
-            "path": "/api/v2/events",
-            "headers": {
-              "Host": "veylr.org"
-            }
+          "xhttpSettings": {
+            "host": "",
+            "path": "/90008b2c3cc8",
+            "mode": "auto"
           }
         }
       },
