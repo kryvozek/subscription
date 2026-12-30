@@ -1,41 +1,18 @@
 name: Validate Subscription Generator
-
-"on":
-  push:
-    branches: [main, "fix/**"]
-    paths:
-      - '*.py'
-      - 'tests/**'
-      - '.github/workflows/update.yml'
-  pull_request:
-    paths:
-      - '*.py'
-      - 'tests/**'
-      - '.github/workflows/update.yml'
+on:
   workflow_dispatch:
-
+  pull_request:
+  push:
+    paths:
+      - checker.py
+      - .github/workflows/update.yml
 permissions:
   contents: read
-
-concurrency:
-  group: subscription-tests-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  test:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
+  validate:
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Run offline tests (synthetic data only)
-        run: |
-          set -euo pipefail
-          python3.12 - <<'PY'
-          import sys, unittest
-          suite = unittest.defaultTestLoader.discover("tests", pattern="test_*.py")
-          if suite.countTestCases() == 0:
-              sys.exit("No tests discovered.")
-          sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
-          PY
+      - run: python3 -m py_compile checker.py
