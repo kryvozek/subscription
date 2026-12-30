@@ -1,18 +1,37 @@
-name: Validate Subscription Generator
+name: Update subscription
+
 on:
+  schedule:
+    - cron: "0 * * * *"
   workflow_dispatch:
-  pull_request:
-  push:
-    paths:
-      - checker.py
-      - .github/workflows/update.yml
+
 permissions:
-  contents: read
+  contents: write
+
 jobs:
-  validate:
+  update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          persist-credentials: false
-      - run: python3 -m py_compile checker.py
+          python-version: "3.12"
+
+      - name: Run checker
+        run: python checker.py
+        env:
+          PYTHONUNBUFFERED: "1"
+
+      - name: Commit
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add subscription.txt
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore: update subscription $(date -u +%FT%TZ)"
+            git push
+          fi
