@@ -291,14 +291,14 @@ def run(output_dir=".", fetcher=None, feedback=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", default=".")
+    parser.add_argument("--output-dir", default=str(Path.home() / "my-subscription"))
     parser.add_argument("--feedback", metavar="PATH", help="Необязательный приватный отчёт локальной проверки")
     args = parser.parse_args()
     try:
         feedback = load_feedback(args.feedback) if args.feedback else None
         stats = run(args.output_dir, feedback=feedback)
     except RefreshError as exc:
-        print(f"Обновление отменено: {exc}. Предыдущая публикация сохранена.")
+        print(f"Обновление отменено: {exc}. Предыдущая локальная подписка сохранена.")
         return 1
     except (ValueError, OSError, TypeError, KeyError):
         print("Обновление отменено: ошибка конфигурации, отчёта или записи файлов.")
