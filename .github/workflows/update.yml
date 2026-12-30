@@ -1,30 +1,41 @@
-name: Update VPN Subscription
-on:
-  schedule:
-    - cron: '5,50 */3 * * *'
-    - cron: '35 1-23/3 * * *'
-    - cron: '20 2-23/3 * * *'
+name: Validate Subscription Generator
+
+"on":
+  push:
+    branches: [main, "fix/**"]
+    paths:
+      - '*.py'
+      - 'tests/**'
+      - '.github/workflows/update.yml'
+  pull_request:
+    paths:
+      - '*.py'
+      - 'tests/**'
+      - '.github/workflows/update.yml'
   workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+
 concurrency:
-  group: vpn-update
-  cancel-in-progress: false
+  group: subscription-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  update:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m pip install Babel
-      - run: python3 checker.py
-      - run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for file in subscription.txt backup.txt; do
-            if [ -f "$file" ]; then git add "$file"; fi
-          done
-          if ! git diff --cached --quiet; then
-            git commit -m 'Update VPN subscription'
-            git push
-          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run offline tests (synthetic data only)
+        run: |
+          set -euo pipefail
+          python3.12 - <<'PY'
+          import sys, unittest
+          suite = unittest.defaultTestLoader.discover("tests", pattern="test_*.py")
+          if suite.countTestCases() == 0:
+              sys.exit("No tests discovered.")
+          sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
+          PY
