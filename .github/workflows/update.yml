@@ -1,30 +1,107 @@
 name: Update VPN Subscription
-on:
+
+"on":
   schedule:
-    - cron: '5,50 */3 * * *'
-    - cron: '35 1-23/3 * * *'
-    - cron: '20 2-23/3 * * *'
+    # UTC, off the hour to reduce source/runner contention.
+    - cron: '17 */2 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - 'tests/**'
+      - '.github/workflows/update.yml'
+  pull_request:
+    paths:
+      - '*.py'
+      - 'tests/**'
+      - '.github/workflows/update.yml'
+
 permissions:
-  contents: write
+  contents: read
+
 concurrency:
-  group: vpn-update
+  group: subscription-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
 jobs:
-  update:
-    runs-on: ubuntu-latest
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run offline tests (synthetic data)
+        run: |
+          set -euo pipefail
+          python3.12 - <<'PY'
+          import sys, unittest
+          suite = unittest.defaultTestLoader.discover("tests", pattern="test_*.py")
+          if suite.countTestCases() == 0:
+              sys.exit("No tests discovered; refusing to publish.")
+          sys.exit(not unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful())
+          PY
+
+  publish:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 -m pip install Babel
-      - run: python3 checker.py
-      - run: |
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+      - name: Rebuild public profiles from source files (no proxy probes)
+        run: |
+          set -euo pipefail
+          python3.12 checker.py
+          for file in subscription.txt subscription_legacy.txt backup.txt; do
+            [[ -f "$file" && -s "$file" && ! -L "$file" ]] || {
+              echo "::error::Missing or invalid public output: $file"
+              exit 1
+            }
+          done
+      - name: Check every generated JSON profile with its pinned Xray core (offline)
+        run: |
+          set -euo pipefail
+          validator() {
+            local version="$1" digest="$2" dir="$RUNNER_TEMP/xray-$1"
+            mkdir -p "$dir"
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+              --retry 2 --connect-timeout 8 --max-time 60 \
+              "https://github.com/XTLS/Xray-core/releases/download/v$version/Xray-linux-64.zip" \
+              --output "$dir/core.zip"
+            printf '%s  %s\n' "$digest" "$dir/core.zip" | sha256sum --check --status
+            unzip -p "$dir/core.zip" xray > "$dir/xray"
+            chmod 700 "$dir/xray"
+          }
+          validator 26.12.22 70d9c5eaee8950b117c1a00ee118ae1e65d3bfd4217c7447a4b37b0cb9d7d34e
+          validator 26.11.9 b651f7e1d9966ee2c1b1ee1bf8b52c72771824d3065dce96bbc8bcc19ed95f82
+          python3.12 validate_configs.py --modern-core "$RUNNER_TEMP/xray-26.12.22/xray" \
+            --legacy-core "$RUNNER_TEMP/xray-26.11.9/xray"
+      - name: Publish only the validated files
+        run: |
+          set -euo pipefail
+          git add -- subscription.txt subscription_legacy.txt backup.txt
+          if git diff --cached --quiet -- subscription.txt subscription_legacy.txt backup.txt; then
+            echo "All outputs are unchanged."
+            exit 0
+          fi
+          # Never rebase generated data over new code, overwrite a concurrent push,
+          # or include local feedback. A future run regenerates from the new HEAD.
+          git fetch --no-tags --depth=1 origin "refs/heads/$GITHUB_REF_NAME"
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]]; then
+            echo "::warning::Branch moved; previous publication retained. Rerun on the latest commit."
+            exit 1
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for file in subscription.txt backup.txt; do
-            if [ -f "$file" ]; then git add "$file"; fi
-          done
-          if ! git diff --cached --quiet; then
-            git commit -m 'Update VPN subscription'
-            git push
-          fi
+          git commit --only --quiet -m 'Update VPN subscription' -- subscription.txt subscription_legacy.txt backup.txt
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
